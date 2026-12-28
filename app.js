@@ -24,7 +24,8 @@ var list=get('list')||{},items={};
 $$('[data-add]').forEach(function(b){items[b.dataset.add]={n:b.dataset.name,p:+b.dataset.price||0,k:b.dataset.kind||''}});
 var macs=$$('.pick');macs.forEach(function(b){items['m-'+b.dataset.mac]={mac:b}});
 Object.keys(list).forEach(function(k){if(!items[k]||!(list[k]>0))delete list[k]});
-function label(k){var i=items[k];if(i.mac)return{n:txt(i.mac,'name')+' '+t('mac'),s:txt(i.mac,'flav')+'. '+t('ask')};return{n:i.n,s:(i.k?t(i.k)+', ':'')+'RM'+i.p+(list[k]>1?' '+t('each'):'')}}
+function label(k){var i=items[k];if(i.mac)return{n:macName(i.mac),s:txt(i.mac,'flav')+'. '+t('ask')};return{n:i.n,s:(i.k?t(i.k)+', ':'')+'RM'+i.p+(list[k]>1?' '+t('each'):'')}}
+function macName(b){var n=txt(b,'name');return lang==='bm'?'Makaron '+n.toLowerCase().replace('tiffany','Tiffany'):n+' macaron'}
 function txt(b,w){return b.dataset[w+(lang==='bm'?'Bm':'')]}
 function draw(){
  var n=0,sum=0,mac=false,ul=$('#items');ul.textContent='';
@@ -64,7 +65,7 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('.nav').classLis
 /* macarons */
 var cur=0;
 function pick(i,quiet){cur=(i+macs.length)%macs.length;var b=macs[cur],p=$('.plate');macs.forEach(function(m){m.setAttribute('aria-pressed',m===b)});
- var im=$('#big');im.src=$('img',b).getAttribute('src');im.alt=txt(b,'name')+' '+t('mac');p.style.setProperty('--tint',b.dataset.tint);
+ var im=$('#big');im.src=$('img',b).getAttribute('src');im.alt=macName(b);p.style.setProperty('--tint',b.dataset.tint);
  $('#mname').textContent=txt(b,'name');$('#mflav').textContent=txt(b,'flav');if(!quiet){p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}macBtn()}
 function macBtn(){var n=list['m-'+macs[cur].dataset.mac];$('#macadd').textContent=n?t('inmac')+' ('+n+')':t('addmac')}
 var sx=null;$('.plate').addEventListener('pointerdown',function(e){sx=e.target.closest('button')?null:e.clientX});
