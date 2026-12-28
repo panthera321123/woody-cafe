@@ -98,7 +98,7 @@ function setLang(l){lang=l==='bm'?'bm':'en';root.lang=lang==='bm'?'ms':'en';
 var hero=$('.hero'),shop=$('.shop'),pane=$('.pane'),inside=$('.inside'),sayBox=$('.say'),wall=$('.wall'),walk=false,tick=false;
 function cl(x,a,b){return Math.max(0,Math.min(1,(x-a)/(b-a)))}
 function ez(x){return x*x*(3-2*x)}
-function frame(){tick=false;if(!walk)return;var p=cl(scrollY-hero.offsetTop,0,hero.offsetHeight-$('.stage').offsetHeight),z=Math.pow(cl(p,.02,.72),1.7);
+function frame(){tick=false;root.classList.toggle('attop',scrollY<innerHeight*.6);if(!walk)return;var p=cl(scrollY-hero.offsetTop,0,hero.offsetHeight-$('.stage').offsetHeight),z=Math.pow(cl(p,.02,.72),1.7);
  shop.style.transform='scale('+(1+z*8)+')';shop.style.opacity=1-cl(p,.62,.74);shop.style.visibility=p>.75?'hidden':'visible';pane.style.opacity=1-ez(cl(p,.04,.26));
  inside.style.transform='scale('+(1.14-.14*ez(cl(p,0,.8)))+')';sayBox.style.opacity=1-cl(p,.05,.24);sayBox.style.visibility=p>.24?'hidden':'visible';
  var w=ez(cl(p,.74,.9));wall.style.opacity=w;wall.style.transform='translateY('+(1-w)*26+'px)'}
