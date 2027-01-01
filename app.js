@@ -106,7 +106,7 @@ $$('.mc').forEach(function(b){b.addEventListener('click',function(){if(b.classLi
  var swap=function(){b.dataset.k=all[i];var im=$('img',b);im.src='img/m-'+all[i]+'.webp';nameLogs();b.classList.remove('out');b.style.setProperty('--t','0s');if(!calm)b.classList.add('in');bubble(b)};
  $('#bub').hidden=true;root.classList.remove('play');b.classList.remove('in');if(calm)swap();else{void b.offsetWidth;b.classList.add('out');setTimeout(swap,330)}})});
 function enter(){if(calm||pic){root.className='js';return}root.className='js pre';var go=function(){if(root.classList.contains('pre')){root.className='js play'}};
- Promise.all($$('.bg,.mc img').map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(function(){setTimeout(go,120)});setTimeout(go,1700)}
+ Promise.all($$('.bg img,.mc img').map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(function(){setTimeout(go,120)});setTimeout(go,1700)}
 function setVer(v){ver=v;D.body.dataset.v=v;$$('button[data-v]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
 $$('button[data-v]').forEach(function(b){b.addEventListener('click',function(){setVer(b.dataset.v);scrollTo(0,0);setup();enter()})});
 
